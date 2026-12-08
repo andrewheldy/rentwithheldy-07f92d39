@@ -94,7 +94,7 @@
     },
     "title": "Privacy Policy",
     "lastUpdated": "Effective date: {{date}}",
-    "effectiveDate": "August 21, 2026",
+    "effectiveDate": "December 8, 2026",
     "overview": {
       "heading": "Overview",
       "body": "Rent With Heldy (\"we\", \"us\") respects your privacy. This policy explains what information we collect when you visit rentwithheldy.com or book a vehicle with us, how we use it, and the choices you have."
@@ -135,6 +135,20 @@
     "sharing": {
       "heading": "Sharing of information",
       "body": "We do not sell your personal information. We share information only with the booking and payment platforms required to complete your reservation — reservations and payments are processed by Wheelbase, an Outdoorsy company, under its own terms and privacy policy, which you should review at checkout — and with service providers strictly as needed to operate the rental (for example, insurance verification)."
+    },
+    "sms": {
+      "heading": "Text messages (SMS) and email communications",
+      "intro": "If you choose to opt in on one of our forms, we may contact you by text message or email. We ask for two separate, optional permissions, and you can give one, both, or neither:",
+      "items": [
+        "Service messages — if you check the service-contact box, we may text or email you about your request, quote, or reservation, delivery and pickup coordination, and service updates.",
+        "Promotional messages — if you separately check the marketing box, we may also text or email you offers, discounts, and news about Rent With Heldy."
+      ],
+      "paragraphs": [
+        "Consent is never a condition of renting a vehicle or buying anything from us. Message frequency varies. Message and data rates may apply.",
+        "To stop receiving text messages, reply STOP to any message at any time; we may send one message confirming your opt-out. For help, reply HELP or contact us using the phone number or email address below. You can unsubscribe from marketing emails using the link in the email or by contacting us. Carriers are not liable for delayed or undelivered messages.",
+        "We do not sell, rent, or share your mobile phone number or your text-messaging consent with third parties or affiliates for their marketing or promotional purposes. We share it only with the service providers that help us send and manage messages on our behalf, and only for that purpose.",
+        "We keep a record of when and how you opted in, including the form you used, the date and time, and which of the two permissions you gave."
+      ]
     },
     "accounts": {
       "heading": "Accounts and Google sign-in",
