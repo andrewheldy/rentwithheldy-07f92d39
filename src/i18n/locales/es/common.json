@@ -45,5 +45,9 @@
     "title": "404",
     "message": "¡Ups! Página no encontrada",
     "returnHome": "Volver al inicio"
+  },
+  "contactConsent": {
+    "label": "Acepto que Rent With Heldy me contacte por mensaje de texto o correo electrónico sobre mi solicitud, mi renta y novedades u ofertas del servicio.",
+    "disclosure": "Opcional: no es necesario aceptar para rentar con nosotros. La frecuencia de los mensajes varía y pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar en cualquier momento. Consulta nuestra <privacy>Política de privacidad</privacy>."
   }
 }

@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
 import { track } from "@/lib/analytics";
@@ -94,6 +96,7 @@ export const RentalInquiryForm = ({
     const passengers = String(values.get("passengers") || "");
     const area = String(values.get("area") || "").trim();
     const message = String(values.get("message") || "").trim();
+    const consent = readContactConsent(values);
 
     if (!name || !phone || !email || !startDate || !endDate || !passengers || !tripType || !area) {
       setState("error");
@@ -112,6 +115,7 @@ export const RentalInquiryForm = ({
       `Preferred vehicle: ${preferredVehicle}`,
       message ? `Requirements: ${message}` : null,
       "[Source: passenger_vans]",
+      contactConsentTag(consent),
     ]
       .filter(Boolean)
       .join(" | ");
@@ -147,6 +151,7 @@ export const RentalInquiryForm = ({
           location: area,
           startDate,
           endDate,
+          contactConsent: contactConsentValue(consent),
           notes,
         }),
       });
@@ -248,6 +253,7 @@ export const RentalInquiryForm = ({
         <Label htmlFor="pv-message">{t("forms.rental.fields.message")}</Label>
         <Textarea id="pv-message" name="message" rows={4} maxLength={1200} placeholder={t("forms.rental.fields.messagePlaceholder")} />
       </div>
+      <ContactConsent id="pv-consent" />
       {state === "error" && (
         <p className="text-sm text-destructive sm:col-span-2" role="alert">
           {t("forms.rental.error")} {" "}
@@ -297,6 +303,7 @@ export const ConsignmentInquiryForm = () => {
     const location = value("location");
     const condition = value("condition");
     const notesValue = value("notes");
+    const consent = readContactConsent(values);
 
     if (!name || !phone || !email || !year || !make || !model || !capacity || !mileage || !location || !condition) {
       setState("error");
@@ -312,6 +319,7 @@ export const ConsignmentInquiryForm = () => {
       `Condition: ${condition}`,
       notesValue ? `Owner notes: ${notesValue}` : null,
       "[Source: passenger_van_consignment]",
+      contactConsentTag(consent),
     ]
       .filter(Boolean)
       .join(" | ");
@@ -344,6 +352,7 @@ export const ConsignmentInquiryForm = () => {
           email,
           company: `${year} ${make} ${model}`,
           location,
+          contactConsent: contactConsentValue(consent),
           notes,
         }),
       });
@@ -422,6 +431,7 @@ export const ConsignmentInquiryForm = () => {
         <Label htmlFor="consign-notes">{t("forms.consignment.fields.notes")}</Label>
         <Textarea id="consign-notes" name="notes" rows={4} maxLength={1200} />
       </div>
+      <ContactConsent id="consign-consent" />
       {state === "error" && (
         <p className="text-sm text-destructive sm:col-span-2" role="alert">
           {t("forms.consignment.error")} {" "}

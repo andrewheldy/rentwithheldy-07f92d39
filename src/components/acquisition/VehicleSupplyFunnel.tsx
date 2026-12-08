@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import ChoiceField, { type ChoiceOption } from "./ChoiceField";
 import QuestionnaireShell from "./QuestionnaireShell";
 import { Button } from "@/components/ui/button";
+import ContactConsent from "@/components/ContactConsent";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -55,6 +56,7 @@ type SupplyDraft = {
   lastName: string;
   phone: string;
   email: string;
+  contactConsent: boolean;
   website: string;
 };
 
@@ -75,6 +77,7 @@ const initialDraft: SupplyDraft = {
   lastName: "",
   phone: "",
   email: "",
+  contactConsent: false,
   website: "",
 };
 
@@ -197,6 +200,7 @@ const VehicleSupplyFunnel = () => {
       lastName: draft.lastName,
       phone: draft.phone,
       email: draft.email,
+      contactConsent: draft.contactConsent,
       ...getLeadAttribution("/list-your-vehicle"),
       website: draft.website,
       startedAt,
@@ -380,6 +384,7 @@ const VehicleSupplyFunnel = () => {
               <Label htmlFor="supply-email">{t("shared.fields.email")}</Label>
               <Input id="supply-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={draft.email} onChange={(event) => setDraft((previous) => ({ ...previous, email: event.target.value }))} required className="min-h-12 text-base" />
             </div>
+            <ContactConsent id="supply-consent" checked={draft.contactConsent} onCheckedChange={(contactConsent) => setDraft((previous) => ({ ...previous, contactConsent }))} />
             <div className="absolute -start-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
               <Label htmlFor="supply-website">Website</Label>
               <Input id="supply-website" name="website" tabIndex={-1} autoComplete="off" value={draft.website} onChange={(event) => setDraft((previous) => ({ ...previous, website: event.target.value }))} />

@@ -45,5 +45,9 @@
     "title": "404",
     "message": "Oops! Page not found",
     "returnHome": "Return to Home"
+  },
+  "contactConsent": {
+    "label": "I agree that Rent With Heldy may contact me by text message or email about my request, my rental, and service updates or offers.",
+    "disclosure": "Optional — you don't need to agree to rent with us. Message frequency varies; message and data rates may apply. Reply STOP to opt out at any time. See our <privacy>Privacy Policy</privacy>."
   }
 }
