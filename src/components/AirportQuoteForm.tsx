@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, marketingConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -101,6 +101,7 @@ const AirportQuoteForm = () => {
           location: airport,
           when: neededWhen,
           contactConsent: contactConsentValue(consent),
+          marketingConsent: marketingConsentValue(consent),
           notes: notesComposed,
         }),
       });

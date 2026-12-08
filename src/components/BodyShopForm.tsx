@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, marketingConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -116,6 +116,7 @@ const BodyShopForm = () => {
           when: dateRange,
           referredBy: referredBy || undefined,
           contactConsent: contactConsentValue(consent),
+          marketingConsent: marketingConsentValue(consent),
           notes: fullNotes || undefined,
         }),
       });

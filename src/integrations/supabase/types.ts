@@ -20,6 +20,8 @@ export type Database = {
           created_at: string
           contact_consent: boolean
           contact_consent_at: string | null
+          marketing_consent: boolean
+          marketing_consent_at: string | null
           current_platforms: string[]
           driver_status: string | null
           email: string
@@ -64,6 +66,8 @@ export type Database = {
           created_at?: string
           contact_consent?: boolean
           contact_consent_at?: string | null
+          marketing_consent?: boolean
+          marketing_consent_at?: string | null
           current_platforms?: string[]
           driver_status?: string | null
           email: string
@@ -108,6 +112,8 @@ export type Database = {
           created_at?: string
           contact_consent?: boolean
           contact_consent_at?: string | null
+          marketing_consent?: boolean
+          marketing_consent_at?: string | null
           current_platforms?: string[]
           driver_status?: string | null
           email?: string
@@ -1013,6 +1019,8 @@ export type Database = {
           created_at: string
           contact_consent: boolean
           contact_consent_at: string | null
+          marketing_consent: boolean
+          marketing_consent_at: string | null
           email: string | null
           form_type: string
           id: string
@@ -1035,6 +1043,8 @@ export type Database = {
           created_at?: string
           contact_consent?: boolean
           contact_consent_at?: string | null
+          marketing_consent?: boolean
+          marketing_consent_at?: string | null
           email?: string | null
           form_type: string
           id?: string
@@ -1057,6 +1067,8 @@ export type Database = {
           created_at?: string
           contact_consent?: boolean
           contact_consent_at?: string | null
+          marketing_consent?: boolean
+          marketing_consent_at?: string | null
           email?: string | null
           form_type?: string
           id?: string

@@ -99,7 +99,7 @@ const Contact = () => {
     }
 
     const subject = `Contact Form — ${reason}`;
-    const body = `Source: contact\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nReason: ${reason}\nMessage: ${message}\nContact consent (text/email): ${consent ? "yes" : "no"}\nSubmitted: ${new Date().toISOString()}`;
+    const body = `Source: contact\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nReason: ${reason}\nMessage: ${message}\nService text/email consent: ${consent.contact ? "yes" : "no"}\nMarketing text/email consent: ${consent.marketing ? "yes" : "no"}\nSubmitted: ${new Date().toISOString()}`;
     window.location.href = `mailto:heldy@rentwithheldy.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     toast({
       title: t("toast.successTitle"),

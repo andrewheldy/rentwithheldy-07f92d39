@@ -67,6 +67,7 @@ type DriverDraft = {
   phone: string;
   email: string;
   contactConsent: boolean;
+  marketingConsent: boolean;
   website: string;
 };
 
@@ -87,6 +88,7 @@ const initialDraft: DriverDraft = {
   phone: "",
   email: "",
   contactConsent: false,
+  marketingConsent: false,
   website: "",
 };
 
@@ -314,6 +316,7 @@ const DriverDemandFunnel = () => {
       phone: draft.phone,
       email: draft.email,
       contactConsent: draft.contactConsent,
+      marketingConsent: draft.marketingConsent,
       ...getLeadAttribution("/drive-for-work"),
       website: draft.website,
       startedAt,
@@ -620,7 +623,7 @@ const DriverDemandFunnel = () => {
                 className="min-h-12 text-base"
               />
             </div>
-            <ContactConsent id="driver-consent" checked={draft.contactConsent} onCheckedChange={(contactConsent) => setDraft((previous) => ({ ...previous, contactConsent }))} />
+            <ContactConsent id="driver-consent" checked={draft.contactConsent} onCheckedChange={(contactConsent) => setDraft((previous) => ({ ...previous, contactConsent }))} marketingChecked={draft.marketingConsent} onMarketingCheckedChange={(marketingConsent) => setDraft((previous) => ({ ...previous, marketingConsent }))} />
             <div className="absolute -start-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
               <Label htmlFor="driver-website">Website</Label>
               <Input id="driver-website" name="website" tabIndex={-1} autoComplete="off" value={draft.website} onChange={(event) => setDraft((previous) => ({ ...previous, website: event.target.value }))} />

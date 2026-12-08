@@ -62,7 +62,8 @@ function notificationRows(submission: AcquisitionSubmission) {
     ["Phone", submission.phone],
     ["Email", submission.email],
     ["ZIP Code", submission.zipCode],
-    ["Contact Consent (text/email)", submission.contactConsent ? "Yes" : "No"],
+    ["Service Text/Email Consent", submission.contactConsent ? "Yes" : "No"],
+    ["Marketing Text/Email Consent", submission.marketingConsent ? "Yes" : "No"],
   ];
 
   if (submission.leadType === "driver_demand") {
