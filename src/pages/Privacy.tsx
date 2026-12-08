@@ -85,6 +85,23 @@ const Privacy = () => {
 
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-2">
+            {t("privacy.sms.heading")}
+          </h2>
+          <p className="mb-2">{t("privacy.sms.intro")}</p>
+          <ul className="list-disc ps-6 space-y-2 mb-3">
+            {(t("privacy.sms.items", { returnObjects: true }) as string[]).map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+          <div className="space-y-3">
+            {(t("privacy.sms.paragraphs", { returnObjects: true }) as string[]).map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-foreground mb-2">
             {t("privacy.accounts.heading")}
           </h2>
           <p>
