@@ -6,6 +6,7 @@ import ChoiceField, { type ChoiceOption } from "./ChoiceField";
 import QuestionnaireShell from "./QuestionnaireShell";
 import VehicleTierField from "./VehicleTierField";
 import { Button } from "@/components/ui/button";
+import ContactConsent from "@/components/ContactConsent";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { EMPOWER_REFERRAL_URL } from "@/config/driver-programs";
@@ -65,6 +66,7 @@ type DriverDraft = {
   lastName: string;
   phone: string;
   email: string;
+  contactConsent: boolean;
   website: string;
 };
 
@@ -84,6 +86,7 @@ const initialDraft: DriverDraft = {
   lastName: "",
   phone: "",
   email: "",
+  contactConsent: false,
   website: "",
 };
 
@@ -310,6 +313,7 @@ const DriverDemandFunnel = () => {
       lastName: draft.lastName,
       phone: draft.phone,
       email: draft.email,
+      contactConsent: draft.contactConsent,
       ...getLeadAttribution("/drive-for-work"),
       website: draft.website,
       startedAt,
@@ -616,6 +620,7 @@ const DriverDemandFunnel = () => {
                 className="min-h-12 text-base"
               />
             </div>
+            <ContactConsent id="driver-consent" checked={draft.contactConsent} onCheckedChange={(contactConsent) => setDraft((previous) => ({ ...previous, contactConsent }))} />
             <div className="absolute -start-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
               <Label htmlFor="driver-website">Website</Label>
               <Input id="driver-website" name="website" tabIndex={-1} autoComplete="off" value={draft.website} onChange={(event) => setDraft((previous) => ({ ...previous, website: event.target.value }))} />

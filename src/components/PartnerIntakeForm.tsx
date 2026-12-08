@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -73,6 +75,7 @@ const PartnerIntakeForm = ({
       });
       return;
     }
+    const consent = readContactConsent(fd);
     setSubmitting(true);
     const { name, company, claim, phone, location } = parsed.data;
     const path = verticalPath ?? slugify(serviceContext);
@@ -86,6 +89,7 @@ const PartnerIntakeForm = ({
       company,
       claim_number: claim || null,
       location,
+      notes: contactConsentTag(consent),
       user_agent:
         typeof navigator !== "undefined" ? navigator.userAgent : null,
     });
@@ -106,6 +110,7 @@ const PartnerIntakeForm = ({
           company,
           claimNumber: claim || undefined,
           location,
+          contactConsent: contactConsentValue(consent),
         }),
       });
       if (!res.ok) throw new Error(await res.text());
@@ -202,6 +207,7 @@ const PartnerIntakeForm = ({
             placeholder={t("partnerIntake.fields.locationPlaceholder")}
           />
         </div>
+        <ContactConsent id="pi-consent" />
         <Button
           type="submit"
           size="lg"

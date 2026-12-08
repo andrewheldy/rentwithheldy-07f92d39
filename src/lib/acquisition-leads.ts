@@ -157,6 +157,8 @@ const contactSchema = z.object({
   phone: phoneSchema,
   email: z.string().trim().email().max(254),
   zipCode: zipSchema,
+  // Optional opt-in to text/email follow-up; never a condition of submitting.
+  contactConsent: z.boolean().optional().default(false),
 });
 const antiSpamSchema = z.object({
   website: z.string().max(0).optional().default(""),

@@ -18,6 +18,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -50,6 +52,7 @@ const Contact = () => {
     const phone = String(fd.get("phone") || "").trim();
     const email = String(fd.get("email") || "").trim();
     const message = String(fd.get("message") || "").trim();
+    const consent = readContactConsent(fd);
 
     if (!name || !phone || !reason || !message) {
       toast({
@@ -68,6 +71,7 @@ const Contact = () => {
       `[Source: contact]`,
       `[Lead Type: Contact]`,
       `[Submitted: ${new Date().toISOString()}]`,
+      contactConsentTag(consent),
     ].join(" | ");
 
     const { error } = await supabase.from("leads").insert({
@@ -94,7 +98,7 @@ const Contact = () => {
     }
 
     const subject = `Contact Form — ${reason}`;
-    const body = `Source: contact\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nReason: ${reason}\nMessage: ${message}\nSubmitted: ${new Date().toISOString()}`;
+    const body = `Source: contact\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nReason: ${reason}\nMessage: ${message}\nContact consent (text/email): ${consent ? "yes" : "no"}\nSubmitted: ${new Date().toISOString()}`;
     window.location.href = `mailto:rentwithheldy@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     toast({
       title: t("toast.successTitle"),
@@ -211,6 +215,7 @@ const Contact = () => {
                     <Label htmlFor="ct-message">{t("form.fields.message")}</Label>
                     <Textarea id="ct-message" name="message" required maxLength={1000} rows={5} placeholder={t("form.fields.messagePlaceholder")} />
                   </div>
+                  <ContactConsent id="ct-consent" />
                 </div>
                 <Button
                   type="submit"

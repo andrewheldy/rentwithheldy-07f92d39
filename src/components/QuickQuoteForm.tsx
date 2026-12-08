@@ -14,6 +14,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -131,6 +133,7 @@ const QuickQuoteForm = ({
       });
       return;
     }
+    const consent = readContactConsent(fd);
     setSubmitting(true);
     setSubmitError(false);
     const { name, phone, location, dateRange, notes, referredBy } = parsed.data;
@@ -142,6 +145,7 @@ const QuickQuoteForm = ({
       `[Source: ${pageSource}]`,
       `[Lead Type: ${parsed.data.passengerType}]`,
       `[Submitted: ${new Date().toISOString()}]`,
+      contactConsentTag(consent),
     ].filter(Boolean).join(" | ");
 
     const { error: insertError } = await supabase.from("leads").insert({
@@ -175,6 +179,7 @@ const QuickQuoteForm = ({
           location,
           when: dateRange,
           referredBy: referredBy || undefined,
+          contactConsent: contactConsentValue(consent),
           notes: notes || undefined,
         }),
       });
@@ -293,6 +298,7 @@ const QuickQuoteForm = ({
               placeholder={t("quickQuote.fields.notesPlaceholder")}
             />
           </div>
+          <ContactConsent id="qq-consent" />
         </div>
         <Button
           type="submit"

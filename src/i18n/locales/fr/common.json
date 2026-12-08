@@ -45,5 +45,9 @@
     "title": "404",
     "message": "Oups ! Page introuvable",
     "returnHome": "Retour à l'accueil"
+  },
+  "contactConsent": {
+    "label": "J'accepte que Rent With Heldy me contacte par SMS ou par e-mail au sujet de ma demande, de ma location, ainsi que des mises à jour du service ou des offres.",
+    "disclosure": "Facultatif : vous n'avez pas besoin d'accepter pour louer chez nous. La fréquence des messages varie et des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner à tout moment. Consultez notre <privacy>Politique de confidentialité</privacy>."
   }
 }

@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -25,6 +27,7 @@ const HotelQuoteForm = () => {
     const returnDateTime = String(fd.get("returnDateTime") || "").trim();
     const referredBy = String(fd.get("referredBy") || "").trim();
     const notes = String(fd.get("notes") || "").trim();
+    const consent = readContactConsent(fd);
 
     if (!name || !phone || !hotelName || !pickupDateTime || !returnDateTime) {
       toast({
@@ -43,6 +46,7 @@ const HotelQuoteForm = () => {
       `[Source: hotel-concierge-rentals]`,
       `[Lead Type: Hotel Guest]`,
       `[Submitted: ${new Date().toISOString()}]`,
+      contactConsentTag(consent),
     ].filter(Boolean).join(" | ");
 
     const location = hotelAddress || hotelName;
@@ -81,6 +85,7 @@ const HotelQuoteForm = () => {
           location,
           when: neededWhen,
           referredBy: referredBy || undefined,
+          contactConsent: contactConsentValue(consent),
           notes: notesComposed,
         }),
       });
@@ -152,6 +157,7 @@ const HotelQuoteForm = () => {
             <Label htmlFor="hq-notes">{t("hotelQuote.fields.notes")}</Label>
             <Textarea id="hq-notes" name="notes" maxLength={500} rows={3} placeholder={t("hotelQuote.fields.notesPlaceholder")} />
           </div>
+          <ContactConsent id="hq-consent" />
         </div>
         <Button
           type="submit"

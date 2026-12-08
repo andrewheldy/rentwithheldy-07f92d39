@@ -17,6 +17,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
@@ -161,6 +163,7 @@ const DriveToOwnQuiz = () => {
     if (!rec) return;
     setSubmitting(true);
     const fd = new FormData(e.currentTarget);
+    const consent = readContactConsent(fd);
     const payload = {
       form_type: "quick_quote" as const,
       vertical_path: "drive-to-own",
@@ -174,6 +177,7 @@ const DriveToOwnQuiz = () => {
         showRideTierStep ? `Ride tier: ${rideTier ?? "standard"}.` : null,
         `Hours: ${hours}.`,
         `Platforms: ${platforms.join(", ") || "Not specified"}.`,
+        contactConsentTag(consent),
       ]
         .filter(Boolean)
         .join(" "),
@@ -193,6 +197,7 @@ const DriveToOwnQuiz = () => {
           name: payload.name,
           phone: payload.phone,
           email: payload.email,
+          contactConsent: contactConsentValue(consent),
           notes: payload.notes,
         }),
       });
@@ -458,6 +463,7 @@ const DriveToOwnQuiz = () => {
                       placeholder={t("quiz.result.fields.emailPlaceholder")}
                     />
                   </div>
+                  <ContactConsent id="quiz-consent" />
                   <div className="md:col-span-2">
                     <Button
                       type="submit"

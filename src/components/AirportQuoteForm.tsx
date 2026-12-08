@@ -12,6 +12,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -41,6 +43,7 @@ const AirportQuoteForm = () => {
     const returnDateTime = String(fd.get("returnDateTime") || "").trim();
     const pickupNotes = String(fd.get("pickupNotes") || "").trim();
     const notes = String(fd.get("notes") || "").trim();
+    const consent = readContactConsent(fd);
 
     if (!name || !phone || !airport || !arrivalDateTime || !returnDateTime) {
       toast({
@@ -62,6 +65,7 @@ const AirportQuoteForm = () => {
       `[Source: airport-trips]`,
       `[Lead Type: Airport Traveler]`,
       `[Submitted: ${new Date().toISOString()}]`,
+      contactConsentTag(consent),
     ].filter(Boolean).join(" | ");
 
     const neededWhen = `Arrival: ${arrivalDateTime} | Return: ${returnDateTime}`;
@@ -95,6 +99,7 @@ const AirportQuoteForm = () => {
           phone,
           location: airport,
           when: neededWhen,
+          contactConsent: contactConsentValue(consent),
           notes: notesComposed,
         }),
       });
@@ -180,6 +185,7 @@ const AirportQuoteForm = () => {
             <Label htmlFor="aq-notes">{t("airportQuote.fields.notes")}</Label>
             <Textarea id="aq-notes" name="notes" maxLength={500} rows={3} placeholder={t("airportQuote.fields.notesPlaceholder")} />
           </div>
+          <ContactConsent id="aq-consent" />
         </div>
         <Button
           type="submit"

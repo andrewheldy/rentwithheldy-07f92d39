@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -73,6 +75,7 @@ const BodyShopForm = () => {
       return;
     }
 
+    const consent = readContactConsent(fd);
     setSubmitting(true);
     const { name, phone, shopName, shopAddress, dateRange, insurance, claimNumber, referredBy, notes } = parsed.data;
 
@@ -81,6 +84,7 @@ const BodyShopForm = () => {
       insurance ? `Insurance: ${insurance}` : null,
       claimNumber ? `Claim #: ${claimNumber}` : null,
       notes || null,
+      contactConsentTag(consent),
     ].filter(Boolean).join(" | ");
 
     await supabase.from("leads").insert({
@@ -110,6 +114,7 @@ const BodyShopForm = () => {
           location,
           when: dateRange,
           referredBy: referredBy || undefined,
+          contactConsent: contactConsentValue(consent),
           notes: fullNotes || undefined,
         }),
       });
@@ -206,6 +211,8 @@ const BodyShopForm = () => {
               placeholder={t("bodyShopForm.fields.notesPlaceholder")}
             />
           </div>
+
+          <ContactConsent id="bs-consent" />
         </div>
 
         <Button

@@ -26,6 +26,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import FAQAccordion from "@/components/FAQAccordion";
+import ContactConsent from "@/components/ContactConsent";
+import { contactConsentTag, readContactConsent } from "@/lib/contactConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -63,6 +65,7 @@ const DriveToOwn = () => {
     e.preventDefault();
     setSubmitting(true);
     const fd = new FormData(e.currentTarget);
+    const consent = readContactConsent(fd);
     const platforms = PLATFORMS.filter((p) => fd.get(`platform-${p}`) === "on");
 
     const payload = {
@@ -74,7 +77,7 @@ const DriveToOwn = () => {
       passenger_type: "Rideshare / Delivery Driver",
       notes: `Rent-To-Own application. Platforms: ${
         platforms.join(", ") || "Not specified"
-      }. Notes: ${String(fd.get("notes") || "")}`,
+      }. Notes: ${String(fd.get("notes") || "")} ${contactConsentTag(consent)}`,
     };
 
     const { error } = await supabase.from("leads").insert(payload);
@@ -421,6 +424,7 @@ const DriveToOwn = () => {
                       placeholder={t("apply.fields.notesPlaceholder")}
                     />
                   </div>
+                  <ContactConsent id="dto-consent" />
                   <div className="md:col-span-2">
                     <Button
                       type="submit"

@@ -43,6 +43,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     endDate,
     referredBy,
     notes,
+    contactConsent,
   } = req.body as Record<string, string | undefined>;
 
   if (!name || !phone) {
@@ -72,6 +73,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ["Start Date", startDate],
     ["End Date", endDate],
     ["Referred By", referredBy],
+    ["Contact Consent (text/email)", contactConsent === "yes" ? "Yes" : contactConsent === "no" ? "No" : undefined],
     ["Additional Notes", notes],
     ["Submitted At", timestamp],
   ];
