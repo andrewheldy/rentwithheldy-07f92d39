@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, marketingConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -112,6 +112,7 @@ const PartnerIntakeForm = ({
           claimNumber: claim || undefined,
           location,
           contactConsent: contactConsentValue(consent),
+          marketingConsent: marketingConsentValue(consent),
         }),
       });
       if (!res.ok) throw new Error(await res.text());

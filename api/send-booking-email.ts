@@ -44,6 +44,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     referredBy,
     notes,
     contactConsent,
+    marketingConsent,
   } = req.body as Record<string, string | undefined>;
 
   if (!name || !phone) {
@@ -73,7 +74,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ["Start Date", startDate],
     ["End Date", endDate],
     ["Referred By", referredBy],
-    ["Contact Consent (text/email)", contactConsent === "yes" ? "Yes" : contactConsent === "no" ? "No" : undefined],
+    ["Service Text/Email Consent", contactConsent === "yes" ? "Yes" : contactConsent === "no" ? "No" : undefined],
+    ["Marketing Text/Email Consent", marketingConsent === "yes" ? "Yes" : marketingConsent === "no" ? "No" : undefined],
     ["Additional Notes", notes],
     ["Submitted At", timestamp],
   ];

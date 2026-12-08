@@ -47,7 +47,8 @@
     "returnHome": "Voltar ao início"
   },
   "contactConsent": {
-    "label": "Concordo que a Rent With Heldy entre em contato comigo por mensagem de texto ou e-mail sobre meu pedido, meu aluguel e atualizações ou ofertas do serviço.",
-    "disclosure": "Opcional: você não precisa concordar para alugar conosco. A frequência das mensagens varia e podem ser cobradas tarifas de mensagens e dados. Responda STOP para cancelar a qualquer momento. Veja nossa <privacy>Política de Privacidade</privacy>."
+    "label": "Concordo que a Rent With Heldy entre em contato comigo por mensagem de texto ou e-mail sobre meu pedido, meu aluguel e atualizações do serviço.",
+    "marketingLabel": "Também concordo em receber mensagens de texto e e-mails promocionais da Rent With Heldy, como ofertas e descontos.",
+    "disclosure": "Ambas as opções são facultativas: você não precisa concordar com nenhuma delas para alugar conosco, e pode concordar com uma sem a outra. A frequência das mensagens varia e podem ser cobradas tarifas de mensagens e dados. Responda STOP para cancelar a qualquer momento. Veja nossa <privacy>Política de Privacidade</privacy>."
   }
 }

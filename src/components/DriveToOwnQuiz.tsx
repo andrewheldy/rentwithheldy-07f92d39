@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, marketingConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
@@ -199,6 +199,7 @@ const DriveToOwnQuiz = () => {
           phone: payload.phone,
           email: payload.email,
           contactConsent: contactConsentValue(consent),
+          marketingConsent: marketingConsentValue(consent),
           notes: payload.notes,
         }),
       });

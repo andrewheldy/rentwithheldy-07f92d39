@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, marketingConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
 import { track } from "@/lib/analytics";
@@ -153,6 +153,7 @@ export const RentalInquiryForm = ({
           startDate,
           endDate,
           contactConsent: contactConsentValue(consent),
+          marketingConsent: marketingConsentValue(consent),
           notes,
         }),
       });
@@ -355,6 +356,7 @@ export const ConsignmentInquiryForm = () => {
           company: `${year} ${make} ${model}`,
           location,
           contactConsent: contactConsentValue(consent),
+          marketingConsent: marketingConsentValue(consent),
           notes,
         }),
       });

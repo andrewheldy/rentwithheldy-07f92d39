@@ -57,6 +57,7 @@ type SupplyDraft = {
   phone: string;
   email: string;
   contactConsent: boolean;
+  marketingConsent: boolean;
   website: string;
 };
 
@@ -78,6 +79,7 @@ const initialDraft: SupplyDraft = {
   phone: "",
   email: "",
   contactConsent: false,
+  marketingConsent: false,
   website: "",
 };
 
@@ -201,6 +203,7 @@ const VehicleSupplyFunnel = () => {
       phone: draft.phone,
       email: draft.email,
       contactConsent: draft.contactConsent,
+      marketingConsent: draft.marketingConsent,
       ...getLeadAttribution("/list-your-vehicle"),
       website: draft.website,
       startedAt,
@@ -384,7 +387,7 @@ const VehicleSupplyFunnel = () => {
               <Label htmlFor="supply-email">{t("shared.fields.email")}</Label>
               <Input id="supply-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={draft.email} onChange={(event) => setDraft((previous) => ({ ...previous, email: event.target.value }))} required className="min-h-12 text-base" />
             </div>
-            <ContactConsent id="supply-consent" checked={draft.contactConsent} onCheckedChange={(contactConsent) => setDraft((previous) => ({ ...previous, contactConsent }))} />
+            <ContactConsent id="supply-consent" checked={draft.contactConsent} onCheckedChange={(contactConsent) => setDraft((previous) => ({ ...previous, contactConsent }))} marketingChecked={draft.marketingConsent} onMarketingCheckedChange={(marketingConsent) => setDraft((previous) => ({ ...previous, marketingConsent }))} />
             <div className="absolute -start-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
               <Label htmlFor="supply-website">Website</Label>
               <Input id="supply-website" name="website" tabIndex={-1} autoComplete="off" value={draft.website} onChange={(event) => setDraft((previous) => ({ ...previous, website: event.target.value }))} />

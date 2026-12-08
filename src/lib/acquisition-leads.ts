@@ -159,6 +159,7 @@ const contactSchema = z.object({
   zipCode: zipSchema,
   // Optional opt-in to text/email follow-up; never a condition of submitting.
   contactConsent: z.boolean().optional().default(false),
+  marketingConsent: z.boolean().optional().default(false),
 });
 const antiSpamSchema = z.object({
   website: z.string().max(0).optional().default(""),
@@ -384,6 +385,8 @@ export function toAcquisitionRow(submission: AcquisitionSubmission) {
     landing_page: submission.landingPage,
     contact_consent: submission.contactConsent,
     contact_consent_at: submission.contactConsent ? new Date().toISOString() : null,
+    marketing_consent: submission.marketingConsent,
+    marketing_consent_at: submission.marketingConsent ? new Date().toISOString() : null,
   };
 
   if (submission.leadType === "driver_demand") {
