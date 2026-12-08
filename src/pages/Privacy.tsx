@@ -108,11 +108,11 @@ const Privacy = () => {
           <p>
             {t("privacy.choices.text")}{" "}
             <a
-              href="mailto:rentwithheldy@gmail.com"
+              href="mailto:heldy@rentwithheldy.com"
               className="text-primary-text underline"
               dir="ltr"
             >
-              rentwithheldy@gmail.com
+              heldy@rentwithheldy.com
             </a>
             .
           </p>
@@ -145,11 +145,11 @@ const Privacy = () => {
             <br />
             {t("privacy.contact.emailLabel")}{" "}
             <a
-              href="mailto:rentwithheldy@gmail.com"
+              href="mailto:heldy@rentwithheldy.com"
               className="text-primary-text underline"
               dir="ltr"
             >
-              rentwithheldy@gmail.com
+              heldy@rentwithheldy.com
             </a>
           </p>
         </section>

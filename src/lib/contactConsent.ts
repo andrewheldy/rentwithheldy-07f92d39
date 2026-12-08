@@ -14,3 +14,9 @@ export const contactConsentTag = (granted: boolean): string =>
 /** Stable value sent to /api/send-booking-email as `contactConsent`. */
 export const contactConsentValue = (granted: boolean): "yes" | "no" =>
   granted ? "yes" : "no";
+
+/** `leads` / `acquisition_leads` columns for the opt-in; spread into an insert. */
+export const contactConsentColumns = (granted: boolean) => ({
+  contact_consent: granted,
+  contact_consent_at: granted ? new Date().toISOString() : null,
+});

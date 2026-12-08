@@ -130,7 +130,7 @@ const LocalCarRentals = () => {
     name: "Rent With Heldy",
     url: SITE_URL,
     telephone: CONTACT_PHONE_SCHEMA,
-    email: "rentwithheldy@gmail.com",
+    email: "heldy@rentwithheldy.com",
   };
 
   const jsonLd = [

@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentTag, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -75,6 +75,7 @@ const Contact = () => {
     ].join(" | ");
 
     const { error } = await supabase.from("leads").insert({
+      ...contactConsentColumns(consent),
       form_type: "contact",
       vertical_path: "contact",
       service_context: reason,
@@ -99,7 +100,7 @@ const Contact = () => {
 
     const subject = `Contact Form — ${reason}`;
     const body = `Source: contact\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nReason: ${reason}\nMessage: ${message}\nContact consent (text/email): ${consent ? "yes" : "no"}\nSubmitted: ${new Date().toISOString()}`;
-    window.location.href = `mailto:rentwithheldy@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:heldy@rentwithheldy.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     toast({
       title: t("toast.successTitle"),
       description: t("toast.successDesc"),
@@ -158,11 +159,11 @@ const Contact = () => {
                 <Mail className="h-8 w-8 text-primary-text mx-auto mb-3" />
                 <h2 className="text-lg font-semibold mb-1">{t("cards.email.title")}</h2>
                 <a
-                  href="mailto:rentwithheldy@gmail.com"
+                  href="mailto:heldy@rentwithheldy.com"
                   dir="ltr"
                   className="text-primary-text font-medium hover:underline break-all"
                 >
-                  rentwithheldy@gmail.com
+                  heldy@rentwithheldy.com
                 </a>
                 <p className="text-xs text-muted-foreground mt-2">{t("cards.email.note")}</p>
               </CardContent>

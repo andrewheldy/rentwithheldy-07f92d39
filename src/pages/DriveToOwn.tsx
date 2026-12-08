@@ -27,7 +27,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import FAQAccordion from "@/components/FAQAccordion";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentTag, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, readContactConsent } from "@/lib/contactConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -70,6 +70,7 @@ const DriveToOwn = () => {
 
     const payload = {
       form_type: "quick_quote" as const,
+      ...contactConsentColumns(consent),
       vertical_path: "drive-to-own",
       name: String(fd.get("name") || ""),
       email: String(fd.get("email") || ""),

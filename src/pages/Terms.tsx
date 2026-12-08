@@ -123,11 +123,11 @@ const Terms = () => {
           <p>
             {t("terms.contact.text")}{" "}
             <a
-              href="mailto:rentwithheldy@gmail.com"
+              href="mailto:heldy@rentwithheldy.com"
               className="text-primary-text underline"
               dir="ltr"
             >
-              rentwithheldy@gmail.com
+              heldy@rentwithheldy.com
             </a>{" "}
             {t("terms.contact.or")}{" "}
             <a href={CONTACT_PHONE_HREF} className="text-primary-text underline" dir="ltr">

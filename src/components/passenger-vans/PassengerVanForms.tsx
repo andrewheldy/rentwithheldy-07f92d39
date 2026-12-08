@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
 import { track } from "@/lib/analytics";
@@ -121,6 +121,7 @@ export const RentalInquiryForm = ({
       .join(" | ");
 
     const { error: insertError } = await supabase.from("leads").insert({
+      ...contactConsentColumns(consent),
       form_type: "quick_quote",
       vertical_path: "passenger_vans",
       service_context: "Passenger Van Inquiry",
@@ -325,6 +326,7 @@ export const ConsignmentInquiryForm = () => {
       .join(" | ");
 
     const { error: insertError } = await supabase.from("leads").insert({
+      ...contactConsentColumns(consent),
       form_type: "partner_intake",
       vertical_path: "passenger_van_consignment",
       service_context: "Passenger Van Consignment",

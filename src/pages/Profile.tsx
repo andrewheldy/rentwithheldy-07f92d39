@@ -10,7 +10,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Loader2, UserRound } from "lucide-react";
 import { track } from "@/lib/analytics";
 
-const SUPPORT_EMAIL = "rentwithheldy@gmail.com";
+const SUPPORT_EMAIL = "heldy@rentwithheldy.com";
 
 // Admins land in the admin area instead; their profile lives under
 // Admin → Account settings. Wait for the role check so they never see this

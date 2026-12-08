@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -73,6 +73,7 @@ const AirportQuoteForm = () => {
     // Save to Supabase and email the team independently: the request only
     // fails for the guest when neither path gets it to us.
     const { error: insertError } = await supabase.from("leads").insert({
+      ...contactConsentColumns(consent),
       form_type: "airport_quote",
       vertical_path: "airport",
       service_context: "Airport Rental",

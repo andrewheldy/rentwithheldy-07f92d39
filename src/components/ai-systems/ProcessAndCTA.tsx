@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { processSteps } from "@/data/ai-systems";
 import { SectionIntro } from "./SectionIntro";
 
-const CONTACT_HREF = "mailto:rentwithheldy@gmail.com?subject=AI%20systems%20inquiry";
+const CONTACT_HREF = "mailto:heldy@rentwithheldy.com?subject=AI%20systems%20inquiry";
 
 export function ProcessAndCTA() {
   const { t } = useTranslation("aiSystems");

@@ -382,6 +382,8 @@ export function toAcquisitionRow(submission: AcquisitionSubmission) {
     campaign: submission.campaign || null,
     referrer: submission.referrer || null,
     landing_page: submission.landingPage,
+    contact_consent: submission.contactConsent,
+    contact_consent_at: submission.contactConsent ? new Date().toISOString() : null,
   };
 
   if (submission.leadType === "driver_demand") {

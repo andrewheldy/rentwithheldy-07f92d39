@@ -211,13 +211,13 @@ const Index = () => {
                       <span className="block text-sm text-muted-foreground">{t("contactClose.phoneLabel")}</span>
                     </span>
                   </a>
-                  <a href="mailto:rentwithheldy@gmail.com" className="flex items-center gap-3 group">
+                  <a href="mailto:heldy@rentwithheldy.com" className="flex items-center gap-3 group">
                     <span className="flex h-11 w-11 items-center justify-center rounded-control bg-primary/10">
                       <Mail className="h-5 w-5 text-primary-text" />
                     </span>
                     <span className="leading-tight">
                       <span dir="ltr" className="block font-semibold text-ink group-hover:text-primary-text transition-colors">
-                        rentwithheldy@gmail.com
+                        heldy@rentwithheldy.com
                       </span>
                       <span className="block text-sm text-muted-foreground">{t("contactClose.emailLabel")}</span>
                     </span>

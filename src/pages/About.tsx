@@ -37,7 +37,7 @@ import airportDelivery from "@/assets/categories/airport-delivery.jpg";
 
 const PATH = "/about";
 const PAGE_URL = `${SITE_URL}${PATH}`;
-const EMAIL = "rentwithheldy@gmail.com";
+const EMAIL = "heldy@rentwithheldy.com";
 
 // Every link points at an existing route.
 const SERVICES: { key: string; icon: LucideIcon; href?: string }[] = [
