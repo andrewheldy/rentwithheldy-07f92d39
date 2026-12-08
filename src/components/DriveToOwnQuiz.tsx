@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
@@ -166,6 +166,7 @@ const DriveToOwnQuiz = () => {
     const consent = readContactConsent(fd);
     const payload = {
       form_type: "quick_quote" as const,
+      ...contactConsentColumns(consent),
       vertical_path: "drive-to-own",
       passenger_type: "Rideshare / Delivery Driver",
       name: String(fd.get("name") || ""),

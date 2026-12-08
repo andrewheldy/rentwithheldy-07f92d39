@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -81,6 +81,7 @@ const PartnerIntakeForm = ({
     const path = verticalPath ?? slugify(serviceContext);
 
     const { error: insertError } = await supabase.from("leads").insert({
+      ...contactConsentColumns(consent),
       form_type: "partner_intake",
       vertical_path: path,
       service_context: serviceContext,

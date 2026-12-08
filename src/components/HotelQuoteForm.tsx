@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -55,6 +55,7 @@ const HotelQuoteForm = () => {
     // Save to Supabase and email the team independently: the request only
     // fails for the guest when neither path gets it to us.
     const { error: insertError } = await supabase.from("leads").insert({
+      ...contactConsentColumns(consent),
       form_type: "hotel_quote",
       vertical_path: "hotel",
       service_context: "Hotel Concierge Rental",

@@ -26,7 +26,7 @@ compared against it by `npm run i18n:check`.
 
 - The brand name **Rent With Heldy**
 - Phone `+1 (786) 505-9330` / `tel:+17865059330` and email
-  `rentwithheldy@gmail.com` (these live in `src/lib/contact.ts`, not here)
+  `heldy@rentwithheldy.com` (these live in `src/lib/contact.ts`, not here)
 - Vehicle makes/models, airport codes (MIA, FLL), and proper names such as
   Uber, Lyft, DoorDash, Instacart, PortMiami, Port Everglades, Turo.
 

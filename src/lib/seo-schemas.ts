@@ -9,7 +9,7 @@ export const localBusinessSchema = {
     "Family-owned car rental serving Fort Lauderdale, Miami, and South Florida. Economy through newer premium vehicles, contactless pickup, and hotel, airport, and cruise coordination.",
   url: "https://rentwithheldy.com",
   telephone: CONTACT_PHONE_SCHEMA,
-  email: "rentwithheldy@gmail.com",
+  email: "heldy@rentwithheldy.com",
   priceRange: "$$",
   image: "https://rentwithheldy.com/share-image.jpg",
   logo: "https://rentwithheldy.com/favicon.png",

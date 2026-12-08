@@ -131,8 +131,8 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="mailto:rentwithheldy@gmail.com" dir="ltr" className="flex items-center gap-2 text-xs text-muted-foreground hover:text-primary-text transition-colors">
-                  <Mail className="h-4 w-4 text-primary-text shrink-0" /> rentwithheldy@gmail.com
+                <a href="mailto:heldy@rentwithheldy.com" dir="ltr" className="flex items-center gap-2 text-xs text-muted-foreground hover:text-primary-text transition-colors">
+                  <Mail className="h-4 w-4 text-primary-text shrink-0" /> heldy@rentwithheldy.com
                 </a>
               </li>
               <li className="flex items-start gap-2 text-sm text-muted-foreground">

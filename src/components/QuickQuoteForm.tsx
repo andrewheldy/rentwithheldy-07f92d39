@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import ContactConsent from "@/components/ContactConsent";
-import { contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
+import { contactConsentColumns, contactConsentTag, contactConsentValue, readContactConsent } from "@/lib/contactConsent";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact";
@@ -149,6 +149,7 @@ const QuickQuoteForm = ({
     ].filter(Boolean).join(" | ");
 
     const { error: insertError } = await supabase.from("leads").insert({
+      ...contactConsentColumns(consent),
       form_type: "quick_quote",
       vertical_path: path,
       service_context: serviceContext,

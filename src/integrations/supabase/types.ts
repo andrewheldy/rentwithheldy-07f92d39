@@ -18,6 +18,8 @@ export type Database = {
         Row: {
           campaign: string | null
           created_at: string
+          contact_consent: boolean
+          contact_consent_at: string | null
           current_platforms: string[]
           driver_status: string | null
           email: string
@@ -60,6 +62,8 @@ export type Database = {
         Insert: {
           campaign?: string | null
           created_at?: string
+          contact_consent?: boolean
+          contact_consent_at?: string | null
           current_platforms?: string[]
           driver_status?: string | null
           email: string
@@ -102,6 +106,8 @@ export type Database = {
         Update: {
           campaign?: string | null
           created_at?: string
+          contact_consent?: boolean
+          contact_consent_at?: string | null
           current_platforms?: string[]
           driver_status?: string | null
           email?: string
@@ -1005,6 +1011,8 @@ export type Database = {
           claim_number: string | null
           company: string | null
           created_at: string
+          contact_consent: boolean
+          contact_consent_at: string | null
           email: string | null
           form_type: string
           id: string
@@ -1025,6 +1033,8 @@ export type Database = {
           claim_number?: string | null
           company?: string | null
           created_at?: string
+          contact_consent?: boolean
+          contact_consent_at?: string | null
           email?: string | null
           form_type: string
           id?: string
@@ -1045,6 +1055,8 @@ export type Database = {
           claim_number?: string | null
           company?: string | null
           created_at?: string
+          contact_consent?: boolean
+          contact_consent_at?: string | null
           email?: string | null
           form_type?: string
           id?: string
